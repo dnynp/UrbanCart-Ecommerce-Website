@@ -1,7 +1,7 @@
 /**
- * Adapters between backend DTOs and the camelCase view models consumed by the
- * existing storefront UI. Amounts arrive as JSON numbers or numeric strings
- * (BigDecimal serialises as a number), so every money field is normalised.
+ * Adapts backend DTOs to the camelCase models used by the storefront. Amounts
+ * can arrive as JSON numbers or numeric strings, so every money field is
+ * normalized here.
  */
 export function num(value, fallback = 0) {
   const parsed = Number(value)
@@ -238,7 +238,7 @@ export function mapOrderSummary(dto) {
   }
 }
 
-/** Convert the server-side checkout summary into the storefront totals shape. */
+/** Converts the server checkout summary into the totals shape used by the storefront. */
 export function mapCheckoutSummary(dto) {
   if (!dto) return null
   const subtotal = num(dto.subtotal)
@@ -259,7 +259,7 @@ export function mapCheckoutSummary(dto) {
   }
 }
 
-/** Convert storefront cart lines + checkout form values into a CheckoutRequest. */
+/** Converts cart lines and checkout form values into a CheckoutRequest. */
 export function toCheckoutRequest(values, lines, couponCode, addressId) {
   const request = {
     email: values.email.trim(),

@@ -23,8 +23,7 @@ const sizes = {
 }
 
 /**
- * Generates class names for button-like elements (links, router Links) that
- * should match the visual style of the Button component.
+ * Builds classes for button-like links so they look consistent with Button.
  */
 export function buttonStyles({ variant = 'primary', size = 'md', className } = {}) {
   return cn(base, variants[variant] || variants.primary, sizes[size] || sizes.md, className)

@@ -1,7 +1,7 @@
 import { apiRequest, apiRequestWithMeta } from './http'
 import { mapProductDetail, mapProductSummary, mapReview } from './mappers'
 
-/** Public catalogue endpoints. All reads are anonymous; prices are display data only. */
+/** Public catalogue endpoints. Reads are anonymous, and prices are display-only data. */
 
 export async function fetchAllProducts() {
   const all = []

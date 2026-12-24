@@ -19,7 +19,7 @@ function normalizeCategories(dtos = []) {
     return {
       id: dto.id,
       name: dto.name,
-      // The storefront keeps using the category name as its URL slug.
+      // The storefront continues to use the category name as the URL slug.
       slug: dto.name,
       description: dto.description || fallback?.description || '',
       image: dto.imageUrl || fallback?.image || '',
@@ -51,10 +51,9 @@ const initialState = DEMO_MODE
 let inFlight = null
 
 /**
- * Single source of truth for the catalogue. In API mode it loads the complete
- * public catalogue once and keeps the client-side search/filter experience
- * working on authoritative server data. In demo mode it is pre-populated
- * synchronously so the offline test suites stay unchanged.
+ * The catalogue's single source of truth. API mode loads the public catalogue
+ * once and keeps search and filters working with server data. Demo mode starts
+ * with bundled data so the offline experience and tests work right away.
  */
 export const useCatalogStore = create((set, get) => ({
   ...initialState,
@@ -97,8 +96,8 @@ export const useCatalogStore = create((set, get) => ({
         })
         return products
       } catch (error) {
-        // Keep the storefront usable when the API is unreachable: show the
-        // bundled demo collection and surface a non-blocking notice with retry.
+        // If the API is unavailable, keep the shop usable with bundled products
+        // and show a non-blocking message with a retry option.
         set({
           products: demoProducts,
           categories: demoCategories,

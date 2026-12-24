@@ -6,9 +6,9 @@ import ThemeSync from '@/components/common/ThemeSync'
 import AppRoutes from '@/routes'
 
 /**
- * Application shell: error boundary, reduced-motion-aware animation config,
- * smooth scrolling, theme synchronisation and the router. Pages live in
- * src/pages and are wired through src/routes — never directly in this file.
+ * This is the app's top-level shell. It brings together error handling,
+ * motion preferences, smooth scrolling, theme syncing, and routing. Individual
+ * pages live in src/pages and are connected through src/routes.
  */
 export default function App() {
   return (

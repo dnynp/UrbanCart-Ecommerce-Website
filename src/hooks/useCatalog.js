@@ -2,8 +2,8 @@ import { useMemo } from 'react'
 import { useCatalogStore } from '@/context/catalogStore'
 
 /**
- * Read the catalogue from the shared store and derive the same selectors the
- * demo data module exposed, so pages work identically in demo and API mode.
+ * Reads the catalogue from the shared store and recreates the selectors the
+ * demo data module exposed, so pages behave the same in demo and API mode.
  */
 export function useCatalog() {
   const products = useCatalogStore((state) => state.products)

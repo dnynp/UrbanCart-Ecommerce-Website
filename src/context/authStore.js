@@ -19,8 +19,8 @@ let initPromise = null
 function demoUser({ name, email, role = 'CUSTOMER' }) {
   const rawEmail = String(email || '')
   const normalizedEmail = rawEmail.toLowerCase()
-  // The documented demo administrator keeps its role even if a caller only
-  // passes the email (matching the sign-in service behaviour).
+  // The documented demo admin keeps its role when only an email is supplied,
+  // matching the sign-in service.
   const resolvedRole = role === 'ADMIN' || normalizedEmail === 'admin@urbancart.test' ? 'ADMIN' : 'CUSTOMER'
   const derivedName = rawEmail.split('@')[0].replace(/[._-]+/g, ' ').trim()
   return {
@@ -40,7 +40,7 @@ async function loadAccountData() {
   ])
 }
 
-/** Push any anonymous browser bag into the signed-in account before loading it. */
+/** Moves an anonymous browser cart into the signed-in account before loading it. */
 async function mergeAnonymousCart() {
   const anonymous = useCartStore
     .getState()
@@ -49,7 +49,7 @@ async function mergeAnonymousCart() {
   try {
     await mergeCartItems(anonymous)
   } catch {
-    // A failed merge must not block sign-in; the server bag is loaded next.
+    // A failed merge should not stop sign-in; the server cart loads next.
   }
 }
 
@@ -65,14 +65,14 @@ export const useAuthStore = create(
       user: null,
       ready: DEMO_MODE,
 
-      /** Demo-only local sign in (kept synchronous for the offline store tests). */
+      /** Signs in locally for demo mode and keeps offline tests synchronous. */
       signIn({ name, email, role }) {
         const user = demoUser({ name, email, role })
         set({ user })
         return user
       },
 
-      /** Store a real API session and hydrate the account's bag, wishlist and orders. */
+      /** Saves a real API session, then loads the account's cart, wishlist, and orders. */
       async authenticate({ user, session }) {
         if (session) setSessionTokens(session)
         set({ user, ready: true })
@@ -81,7 +81,7 @@ export const useAuthStore = create(
         return user
       },
 
-      /** Restore a persisted refresh token on app start in API mode. */
+      /** Restores a saved refresh token when the app starts in API mode. */
       async initialize() {
         if (DEMO_MODE) {
           if (!get().ready) set({ ready: true })
@@ -123,14 +123,14 @@ export const useAuthStore = create(
         }))
       },
 
-      /** Replace the display user after a server profile update. */
+      /** Updates the displayed user after the server saves a profile change. */
       applyServerUser(user) {
         set({ user })
       },
 
       signOut() {
         if (!DEMO_MODE) {
-          // Capture the refresh token before clearing local session storage.
+          // Save the refresh token before clearing local session storage.
           const pending = signOutAccount()
           clearSessionTokens()
           clearAccountData()

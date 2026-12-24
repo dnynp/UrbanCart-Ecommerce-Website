@@ -65,7 +65,7 @@ export default function AdminCatalogPage() {
   const [pendingDelete, setPendingDelete] = useState(null)
   const [deleting, setDeleting] = useState(false)
 
-  /* ------------------------------------------------------------ categories */
+  /* Categories */
 
   const openCategoryCreate = () => {
     setCategoryModal({ open: true, id: null, form: EMPTY_CATEGORY, error: '' })
@@ -122,7 +122,7 @@ export default function AdminCatalogPage() {
     }
   }
 
-  /* ---------------------------------------------------------------- brands */
+  /* Brands */
 
   const openBrandCreate = () => {
     setBrandModal({ open: true, id: null, form: EMPTY_BRAND, error: '' })
@@ -173,7 +173,7 @@ export default function AdminCatalogPage() {
     }
   }
 
-  /* ----------------------------------------------------------------- delete */
+  /* Deletion */
 
   const confirmDelete = async () => {
     if (!pendingDelete) return

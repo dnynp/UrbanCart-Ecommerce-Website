@@ -86,7 +86,7 @@ export default function HomePage() {
   const [subscribedEmail, setSubscribedEmail] = useState('')
   const catalog = useCatalog()
 
-  // API mode reads the live catalogue; demo mode keeps the bundled dataset.
+  // API mode uses the live catalogue; demo mode uses the bundled products.
   const categories = DEMO_MODE ? demoCategories : catalog.categories
   const counts = DEMO_MODE ? demoCounts : catalog.counts
   const featured = DEMO_MODE ? getFeaturedProducts(4) : catalog.getFeaturedProducts(4)

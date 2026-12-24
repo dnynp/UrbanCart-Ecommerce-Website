@@ -3,7 +3,7 @@ import { ArrowUpRight } from 'lucide-react'
 import Logo from '@/components/common/Logo'
 import { useCatalog } from '@/hooks/useCatalog'
 
-/* Minimal inline brand marks — kept local so the icon bundle stays tree-shakeable. */
+/* Small inline brand marks stay local so the icon bundle can remain lean. */
 function InstagramIcon() {
   return (
     <svg

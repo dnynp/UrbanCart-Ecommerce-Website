@@ -2,7 +2,7 @@ import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
 import { useLenis } from 'lenis/react'
 
-/** Reset scroll position on route changes (search-param-only changes are ignored). */
+/** Resets scroll on route changes, while ignoring search-parameter-only updates. */
 export default function ScrollToTop() {
   const { pathname } = useLocation()
   const lenis = useLenis()

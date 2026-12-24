@@ -10,12 +10,11 @@ import { DEMO_MODE } from '@/services/runtime'
 import { DEMO_ADMIN_EMAIL, DEMO_ADMIN_NAME } from '@/utils/admin'
 
 /**
- * Route guard for the admin console.
+ * Protects the admin area.
  *
- * Guests are sent to the sign-in screen with the admin URL remembered. In API
- * mode the account must carry the ADMIN role issued by Spring Boot; in demo
- * mode the same rule applies to the browser-local session, and anyone signed
- * in with a customer account can switch to the documented demo administrator.
+ * Guests go to sign-in with the original admin URL saved. API users need the
+ * ADMIN role from Spring Boot. Demo users follow the same rule and can switch
+ * from a customer account to the documented demo administrator.
  */
 export default function AdminRoute() {
   const user = useAuthStore((state) => state.user)

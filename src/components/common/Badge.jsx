@@ -1,9 +1,8 @@
 import { cn } from '@/utils/cn'
 
 /*
- * Quiet metadata chips. Colour carries meaning (emerald for availability or
- * savings) but the fill stays translucent so badges never compete with the
- * product photography.
+ * Lightweight metadata chips. Colour conveys meaning, such as availability or
+ * savings, while a translucent fill keeps the product photography prominent.
  */
 const variants = {
   accent: 'bg-black/40 text-accent ring-1 ring-inset ring-accent/30 backdrop-blur-sm',

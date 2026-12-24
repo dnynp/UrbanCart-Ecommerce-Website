@@ -6,7 +6,7 @@ import { useLocation } from 'react-router-dom'
 import { setActiveLenis, shouldBypassSmoothScroll } from '@/utils/smoothScroll'
 
 /**
- * Keeps the mounted Lenis instance reachable from the scroll-lock helper.
+ * Makes the mounted Lenis instance available to the scroll-lock helper.
  */
 function LenisBridge() {
   const lenis = useLenis()
@@ -20,9 +20,8 @@ function LenisBridge() {
 }
 
 /**
- * Buttery, native-backed smooth scrolling on wheel/trackpad only.
- * Touch devices keep their native momentum scrolling, and visitors who ask
- * for reduced motion get plain instant scrolling with no extra work.
+ * Smooths wheel and trackpad scrolling without changing touch-device behavior.
+ * People who prefer reduced motion keep standard instant scrolling.
  */
 export default function SmoothScroll({ children }) {
   const reduceMotion = useReducedMotion()

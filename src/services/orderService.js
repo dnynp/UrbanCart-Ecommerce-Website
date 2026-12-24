@@ -11,8 +11,8 @@ function createOrderNumber() {
 }
 
 /**
- * Simulates placing an order entirely in the browser. No payment is processed
- * and no sensitive payment fields are accepted or stored.
+ * Places a demo order entirely in the browser. It does not process payments or
+ * accept and store sensitive payment fields.
  */
 export async function placeDemoOrder({ customer, lines, totals, paymentMethod }) {
   await wait(1100)
@@ -66,8 +66,8 @@ export async function placeDemoOrder({ customer, lines, totals, paymentMethod })
 }
 
 /**
- * Place a real order through the Spring Boot API. Prices, stock and totals are
- * recomputed by the server; the client only sends variant ids and quantities.
+ * Places a real order through the Spring Boot API. The server recalculates
+ * prices, stock, and totals; the client sends only variant IDs and quantities.
  */
 export async function placeApiOrder({
   values,
@@ -79,17 +79,16 @@ export async function placeApiOrder({
   const payload = toCheckoutRequest(values, lines, couponCode, addressId)
   const order = mapOrder(await placeCheckoutOrder(payload, idempotencyKey))
 
-  // Razorpay sandbox: create the payment intent and emulate a successful
-  // hosted checkout for everything except cash on delivery. Card/UPI details
-  // are never entered in this app.
+  // In the Razorpay sandbox, create a payment intent and emulate hosted
+  // checkout for non-COD orders. This app never collects card or UPI details.
   if (values.paymentMethod !== 'cash-on-delivery') {
     try {
       const intent = await initiatePayment(order.id)
       await simulatePayment(intent.providerOrderId, 'SUCCESS')
       return mapOrder(await fetchOrder(order.id))
     } catch {
-      // The order still exists in PENDING_PAYMENT; the confirmation page shows
-      // its real payment status and lets the customer retry.
+      // The order remains PENDING_PAYMENT. The confirmation page shows its
+      // actual status and gives the customer a way to retry.
     }
   }
   return order

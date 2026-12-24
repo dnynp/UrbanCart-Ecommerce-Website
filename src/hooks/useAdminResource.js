@@ -1,13 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 
 /**
- * Tiny fetch helper for the admin screens. `key` identifies the current query
- * (filters, page, selected record). Changing it loads fresh data without any
- * synchronous state updates inside the effect, and stale data stays visible
- * while the next page loads so tables do not flash.
+ * Small data-loading helper for admin screens. The `key` represents the
+ * current query (filters, page, or selected record). When it changes, fresh
+ * data loads while the previous result stays visible to avoid a flashing table.
  *
- * Returns `{ loading, error, data, reload, mutate }`. A `null` key disables
- * loading (used for closed modals).
+ * Returns `{ loading, error, data, reload, mutate }`. Passing `null` skips
+ * loading, which is useful while a modal is closed.
  */
 export function useAdminResource(key, loader) {
   const loaderRef = useRef(loader)
@@ -15,7 +14,7 @@ export function useAdminResource(key, loader) {
   const effectiveKey = key == null ? null : `${key}#${nonce}`
   const [state, setState] = useState({ key: null, loading: false, error: null, data: null })
 
-  // Keep the latest loader without making it part of the effect dependencies.
+  // Keep the newest loader without adding it to the effect's dependencies.
   useEffect(() => {
     loaderRef.current = loader
   })

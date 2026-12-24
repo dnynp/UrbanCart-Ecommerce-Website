@@ -27,7 +27,7 @@ export const useToastStore = create((set, get) => ({
   },
 }))
 
-/** Convenience helper usable from events and stores. */
+/** A small helper for showing toasts from events and stores. */
 export const toast = {
   success: (title, description) =>
     useToastStore.getState().push({ type: 'success', title, description }),

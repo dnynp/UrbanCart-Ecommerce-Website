@@ -4,16 +4,15 @@ import { useAuthStore } from '@/context/authStore'
 import PageLoader from '@/components/common/PageLoader'
 
 /**
- * Route guard for account pages. Redirects guests to the sign-in screen while
- * remembering the page they were headed to. A persisted API session is
- * restored asynchronously, so a loader is shown until that settles.
+ * Protects account pages by sending guests to sign-in and remembering where
+ * they were going. Saved API sessions restore asynchronously, so a loader
+ * appears until that check finishes.
  */
 export default function ProtectedRoute() {
   const user = useAuthStore((state) => state.user)
   const ready = useAuthStore((state) => state.ready)
   const location = useLocation()
-  // Capture the first protected destination once so the login redirect keeps
-  // pointing at it even if the guard re-renders while the redirect settles.
+  // Keep the first destination so re-renders do not change the return URL.
   const [from] = useState(() => ({ pathname: location.pathname, search: location.search }))
 
   if (!user && !ready) {

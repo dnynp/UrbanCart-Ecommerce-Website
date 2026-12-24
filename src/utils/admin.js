@@ -1,12 +1,11 @@
 /**
- * Shared admin panel vocabulary. The order state machine mirrors the Spring
- * Boot `CustomerOrder.TRANSITIONS` table; payment-controlled states
- * (PENDING_PAYMENT, PAID, PAYMENT_FAILED) can only be reached through the
- * payment workflow, never through the admin status endpoint.
+ * Shared vocabulary for the admin area. The order states follow Spring Boot's
+ * `CustomerOrder.TRANSITIONS` rules. Payment states can only change through
+ * the payment flow, never from the admin status endpoint.
  */
 import { formatDate } from './format'
 
-/** Demo-mode credentials documented in the README; API mode uses backend roles. */
+/** Demo credentials are listed in the README; API mode relies on backend roles. */
 export const DEMO_ADMIN_EMAIL = 'admin@urbancart.test'
 export const DEMO_ADMIN_NAME = 'Dnyaneshwar Patil'
 
@@ -140,7 +139,7 @@ export function formatPlainNumber(value) {
   return new Intl.NumberFormat('en-IN').format(parsed)
 }
 
-/** Convert an ISO timestamp into the value format a datetime-local input expects. */
+/** Converts an ISO timestamp to the value expected by a datetime-local input. */
 export function toDateTimeLocal(value) {
   if (!value) return ''
   const date = new Date(value)
@@ -151,7 +150,7 @@ export function toDateTimeLocal(value) {
   )}:${pad(date.getMinutes())}`
 }
 
-/** Convert a datetime-local value back into an ISO timestamp (or null when empty). */
+/** Converts a datetime-local value back to ISO, or returns null when it is empty. */
 export function fromDateTimeLocal(value) {
   if (!value) return null
   const date = new Date(value)

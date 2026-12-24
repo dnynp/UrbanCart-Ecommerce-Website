@@ -58,9 +58,9 @@ function product(entry) {
 }
 
 /**
- * 25 realistic demo products. Images are local (public/products) so the
- * storefront works offline and never depends on a third-party image host.
- * All copy, brands and prices are fictional and for demonstration only.
+ * Twenty-five demo products with local images, so the storefront works offline
+ * without a third-party image host. Product copy, brands, and prices are
+ * fictional and intended only for demonstration.
  */
 export const products = [
   product({

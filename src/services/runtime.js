@@ -1,11 +1,9 @@
 /**
- * Runtime mode flags.
+ * Flags that decide whether the app uses the API or local demo data.
  *
- * When `VITE_API_BASE_URL` is configured the storefront talks to the Spring
- * Boot API. Without it (unit tests, offline previews, E2E) the bundled demo
- * dataset and browser-local services are used, so the original experience
- * keeps working with no backend. `VITE_DEMO_MODE=true` forces demo mode even
- * when an API URL is present.
+ * With `VITE_API_BASE_URL`, the storefront uses the Spring Boot API. Without
+ * it, unit tests and offline previews use bundled data and browser-local
+ * services. Set `VITE_DEMO_MODE=true` to use demo mode even with an API URL.
  */
 export const DEMO_MODE =
   import.meta.env.MODE === 'test' ||

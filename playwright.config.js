@@ -1,10 +1,10 @@
 import { defineConfig, devices } from '@playwright/test'
 
 /**
- * End-to-end tests run against the production build (`vite preview`).
- * By default they use the locally installed Google Chrome channel; set
- * PLAYWRIGHT_CHANNEL=msedge to use Edge instead, or install Playwright's
- * bundled browser and set PLAYWRIGHT_CHANNEL=chromium.
+ * End-to-end tests run against the production build (`vite preview`). They
+ * use the locally installed Chrome channel by default. Set
+ * PLAYWRIGHT_CHANNEL=msedge for Edge, or use Playwright's bundled browser with
+ * PLAYWRIGHT_CHANNEL=chromium.
  */
 const channel = process.env.PLAYWRIGHT_CHANNEL || 'chrome'
 

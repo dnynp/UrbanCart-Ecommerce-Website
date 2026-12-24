@@ -7,7 +7,7 @@ afterEach(() => {
   localStorage.clear()
 })
 
-// jsdom does not implement these browser APIs used by the UI.
+// jsdom does not provide these browser APIs, so the test environment supplies them.
 if (!window.matchMedia) {
   window.matchMedia = (query) => ({
     matches: false,

@@ -23,7 +23,7 @@ function releaseLock() {
   }
 }
 
-/** Prevent background scrolling while a drawer, modal or mobile menu is open. */
+/** Stops the page behind an open drawer, modal, or mobile menu from scrolling. */
 export function useLockBodyScroll(locked = true) {
   useEffect(() => {
     if (!locked) return undefined

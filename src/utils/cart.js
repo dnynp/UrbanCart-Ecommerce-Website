@@ -3,11 +3,11 @@ import { MAX_LINE_QUANTITY } from './constants'
 import { roundMoney } from './pricing'
 
 /**
- * Expand persisted cart rows with current product data.
+ * Adds current product details to saved cart rows.
  *
- * Demo rows store only a productId + options and are resolved from the
- * catalogue. API rows already carry an authoritative variantId, price and
- * product snapshot from the server, so they are expanded without a lookup.
+ * Demo rows only save a product ID and its options, so we look them up in the
+ * catalogue. API rows already include the server's variant, price, and product
+ * snapshot, so they can be used as they are.
  */
 export function buildCartLines(items = []) {
   const catalog = useCatalogStore.getState().products

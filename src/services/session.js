@@ -1,9 +1,9 @@
 /**
- * Token session storage for API mode.
+ * Stores API session tokens.
  *
- * The short-lived access token stays in memory only. The rotating refresh
- * token is persisted so a page reload can restore the session; both are
- * cleared on logout, refresh-token reuse or any unrecoverable 401.
+ * The short-lived access token stays in memory. The refresh token is saved so
+ * a reload can restore the session. Both are cleared after logout, refresh
+ * token reuse, or an unrecoverable 401.
  */
 const REFRESH_KEY = 'urbancart-refresh-token'
 
@@ -24,7 +24,7 @@ function storeRefreshToken(token) {
     if (token) localStorage.setItem(REFRESH_KEY, token)
     else localStorage.removeItem(REFRESH_KEY)
   } catch {
-    // Storage can be unavailable in private browsing; the in-memory session still works.
+    // Private browsing can block storage, but the in-memory session still works.
   }
 }
 

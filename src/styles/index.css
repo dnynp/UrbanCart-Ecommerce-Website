@@ -121,8 +121,8 @@
   }
 
   /*
-   * Shared interaction feedback: a 1px lift on hover and a subtle press.
-   * Motion is disabled for visitors who prefer reduced motion below.
+   * Shared interaction feedback: a small lift on hover and a gentle press.
+   * The reduced-motion rules below turn this off when visitors prefer it.
    */
   .pressable {
     transition:
@@ -144,8 +144,8 @@
   }
 
   /*
-   * Glossy glass buttons: translucent dark surface, thin glass border, an
-   * inner top highlight and a very soft emerald response on hover.
+   * Glass buttons use a translucent dark surface, a thin border, a top
+   * highlight, and a soft emerald response on hover.
    */
   .btn-glass {
     position: relative;
@@ -201,7 +201,7 @@
     filter: brightness(1.04);
   }
 
-  /* Range input with a large touch area but a slim visual track. */
+  /* Keep the range input easy to touch while its visible track stays slim. */
   .price-range::-webkit-slider-runnable-track {
     height: 6px;
     border-radius: 9999px;

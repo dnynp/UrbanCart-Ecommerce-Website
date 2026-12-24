@@ -4,8 +4,8 @@ const FOCUSABLE =
   'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])'
 
 /**
- * Keeps keyboard focus inside a container while `active` is true, closes on
- * Escape, focuses the first focusable element on open and restores focus on close.
+ * Keeps focus inside a container while active. It closes on Escape, moves to
+ * the first focusable item when opened, and restores focus when closed.
  */
 export function useFocusTrap(active, onClose) {
   const containerRef = useRef(null)

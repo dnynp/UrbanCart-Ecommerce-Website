@@ -4,8 +4,8 @@ import { useThemeStore } from '@/context/themeStore'
 const THEME_COLORS = { dark: '#09090b', light: '#f7f7f4' }
 
 /**
- * Keeps the document element, color-scheme and theme-color meta tag in sync
- * with the persisted theme in the Zustand store.
+ * Keeps the document, color-scheme, and theme-color tag aligned with the
+ * theme saved in the Zustand store.
  */
 export default function ThemeSync() {
   const theme = useThemeStore((state) => state.theme)

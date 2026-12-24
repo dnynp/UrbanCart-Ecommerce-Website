@@ -2,8 +2,8 @@ import { motion, useReducedMotion } from 'framer-motion'
 import { motionTokens, revealViewport } from '@/utils/motion'
 
 /**
- * Subtle scroll-reveal wrapper. Content stays fully visible when the visitor
- * prefers reduced motion (or when JS animation is disabled).
+ * A subtle scroll-reveal wrapper. Content stays visible for people who prefer
+ * reduced motion or browse without JavaScript animation.
  */
 export default function Reveal({
   children,
@@ -46,9 +46,9 @@ export default function Reveal({
 }
 
 /**
- * Parent for staggered lists and grids. Wrap each item in <StaggerItem>.
- * `delay` shifts the start of the whole sequence; `stagger` is the gap
- * between consecutive items (default 0.07s, within ECC's 0.05–0.10s range).
+ * Parent for staggered lists and grids; wrap each item in <StaggerItem>.
+ * `delay` moves the full sequence, while `stagger` sets the gap between
+ * items.
  */
 export function Stagger({
   children,
@@ -89,7 +89,7 @@ export function Stagger({
   )
 }
 
-/** Child of <Stagger>; rises and fades in sequence. */
+/** A <Stagger> child that rises and fades in as part of the sequence. */
 export function StaggerItem({
   children,
   className,

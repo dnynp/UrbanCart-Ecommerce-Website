@@ -4,7 +4,7 @@ import { apiRequest } from './http'
 
 const STORAGE_KEY = 'urbancart-newsletter'
 
-/** Demo stores the email in this browser; API mode subscribes on the server. */
+/** Demo mode saves the email in this browser; API mode subscribes it on the server. */
 export async function subscribeToNewsletter(email) {
   if (DEMO_MODE) {
     await wait(650)

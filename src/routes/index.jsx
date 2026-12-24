@@ -6,8 +6,7 @@ import PageLoader from '@/components/common/PageLoader'
 import ProtectedRoute from './ProtectedRoute'
 import AdminRoute from './AdminRoute'
 
-// Non-critical pages are split into their own chunks so the landing page
-// ships with only what it needs. The home page stays eager for a fast hero.
+// Less frequently visited pages load on demand, keeping the home page quick.
 const ShopPage = lazy(() => import('@/pages/ShopPage'))
 const ProductPage = lazy(() => import('@/pages/ProductPage'))
 const CartPage = lazy(() => import('@/pages/CartPage'))
@@ -22,8 +21,7 @@ const FaqPage = lazy(() => import('@/pages/FaqPage'))
 const PoliciesPage = lazy(() => import('@/pages/PoliciesPage'))
 const NotFoundPage = lazy(() => import('@/pages/NotFoundPage'))
 
-// Admin console: separate shell, lazy-loaded so storefront visitors never
-// download it. Access requires a signed-in user with the ADMIN role.
+// The admin area has its own shell and loads only for eligible ADMIN users.
 const AdminLayout = lazy(() => import('@/layouts/AdminLayout'))
 const AdminDashboardPage = lazy(() => import('@/pages/admin/AdminDashboardPage'))
 const AdminOrdersPage = lazy(() => import('@/pages/admin/AdminOrdersPage'))

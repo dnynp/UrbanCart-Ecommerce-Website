@@ -1,6 +1,6 @@
 /**
- * Central motion tokens. Reuse these instead of scattering durations and
- * easings through components, so the whole site moves at one tempo.
+ * Shared motion values for the site. Keeping durations and easing here helps
+ * every interaction feel like part of the same experience.
  */
 export const motionTokens = {
   duration: {
@@ -19,7 +19,7 @@ export const motionTokens = {
   stagger: 0.07,
 }
 
-/** Viewport config shared by scroll reveals: animate once, slightly early. */
+/** Shared viewport settings for reveals that should animate once, just before entering view. */
 export const revealViewport = {
   once: true,
   amount: 0.15,

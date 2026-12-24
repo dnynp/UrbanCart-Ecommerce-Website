@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import { useCatalogStore } from '@/context/catalogStore'
 
-/** Load the public catalogue once per app session (API mode only). */
+/** Loads the public catalogue once per app session in API mode. */
 export function useCatalogLoader() {
   const status = useCatalogStore((state) => state.status)
   const loaded = useCatalogStore((state) => state.loaded)

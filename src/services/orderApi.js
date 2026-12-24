@@ -38,7 +38,7 @@ export async function fetchAddresses() {
   return apiRequest('/addresses')
 }
 
-/** Create a Razorpay order intent for an order that is awaiting payment. */
+/** Creates a Razorpay order intent for an order awaiting payment. */
 export async function initiatePayment(orderId) {
   return apiRequest('/payments/initiate', {
     method: 'POST',
@@ -46,7 +46,7 @@ export async function initiatePayment(orderId) {
   })
 }
 
-/** Sandbox-only: emulate the hosted Razorpay checkout completing. */
+/** Sandbox only: simulates a completed hosted Razorpay checkout. */
 export async function simulatePayment(providerOrderId, outcome = 'SUCCESS') {
   return apiRequest('/payments/sandbox/simulate', {
     method: 'POST',

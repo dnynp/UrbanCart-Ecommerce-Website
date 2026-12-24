@@ -6,7 +6,7 @@ import { useFocusTrap } from '@/hooks/useFocusTrap'
 import { useLockBodyScroll } from '@/hooks/useLockBodyScroll'
 import { formatPlainNumber } from '@/utils/admin'
 
-/* ---------------------------------------------------------------- buttons */
+/* Buttons */
 
 const BUTTON_BASE =
   'inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-lg font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg disabled:cursor-not-allowed disabled:opacity-50'
@@ -56,7 +56,7 @@ export function AdminButton({
   )
 }
 
-/* ------------------------------------------------------------------ status */
+/* Status */
 
 const PILL_TONES = {
   positive: 'bg-accent/15 text-accent-strong ring-accent/30',
@@ -80,7 +80,7 @@ export function StatusPill({ tone = 'neutral', children, className }) {
   )
 }
 
-/* ------------------------------------------------------------------ layout */
+/* Layout */
 
 export function PageHeader({ eyebrow, title, description, actions }) {
   return (
@@ -151,7 +151,7 @@ export function FormAlert({ children }) {
   )
 }
 
-/* ------------------------------------------------------------------ states */
+/* States */
 
 export function LoadingState({ label = 'Loading…' }) {
   return (
@@ -194,7 +194,7 @@ export function EmptyRow({ colSpan, children }) {
   )
 }
 
-/* -------------------------------------------------------------- pagination */
+/* Pagination */
 
 export function AdminPagination({ page = 0, totalPages = 1, totalElements, onChange, label = 'Pagination' }) {
   if (totalPages <= 1) return null
@@ -245,7 +245,7 @@ export function AdminPagination({ page = 0, totalPages = 1, totalElements, onCha
   )
 }
 
-/* ------------------------------------------------------------------- modal */
+/* Modal */
 
 const MODAL_SIZES = {
   sm: 'sm:max-w-md',

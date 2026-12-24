@@ -14,8 +14,8 @@ import SmartImage from '@/components/common/SmartImage'
 const SUGGESTED = ['Headphones', 'Watch', 'Desk', 'Backpack', 'Candle', 'Wellness']
 
 /**
- * Inner panel is mounted only while the dialog is open, so its query state and
- * focus handling reset naturally each time it appears.
+ * The inner panel only mounts while the dialog is open, so its query and focus
+ * state reset naturally each time.
  */
 function SearchPanel({ closeSearch }) {
   const navigate = useNavigate()

@@ -27,7 +27,7 @@ export const useWishlistStore = create(
           request
             .then((dto) => get().applyWishlist(dto))
             .catch((error) => {
-              // Roll the optimistic change back on failure.
+              // Put the item back if the optimistic update fails.
               set((state) => ({
                 ids: exists
                   ? [id, ...state.ids.filter((entry) => entry !== id)]

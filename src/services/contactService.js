@@ -4,7 +4,7 @@ import { apiRequest } from './http'
 
 const STORAGE_KEY = 'urbancart-messages'
 
-/** Demo stores the message locally; API mode posts it to the Spring Boot backend. */
+/** Demo mode stores messages locally; API mode sends them to the Spring Boot backend. */
 export async function submitContactMessage(payload) {
   if (DEMO_MODE) {
     await wait(800)

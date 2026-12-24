@@ -1,11 +1,10 @@
 /**
- * Demo-mode admin backend.
+ * Browser-backed admin data for demo mode.
  *
- * The storefront ships without a server in demo mode, so the admin panel uses
- * a small localStorage-backed dataset seeded from the same bundled catalogue
- * the shop displays. Every function mirrors the corresponding Spring Boot
- * admin endpoint closely enough that the UI and tests use one contract in
- * both modes. Nothing here is used when an API URL is configured.
+ * Demo mode does not include a server, so the admin area uses a small
+ * localStorage dataset seeded from the shop's bundled catalogue. Its functions
+ * mirror the Spring Boot admin endpoints, letting the UI and tests use the same
+ * contract in both modes. This module is not used when an API URL is set.
  */
 import {
   brands as demoBrandNames,
@@ -100,7 +99,7 @@ function normalizeText(value) {
   return String(value ?? '').trim()
 }
 
-/* ------------------------------------------------------------------ seed */
+/* Seed data */
 
 function seedCategories() {
   return demoCategories.map((category, index) => ({
@@ -432,7 +431,7 @@ function buildSeed() {
   return { version: 3, categories, brands, products, customers, orders, reviews, coupons }
 }
 
-/* ------------------------------------------------------------- persistence */
+/* Persistence */
 
 let memoryState = null
 
@@ -448,7 +447,7 @@ function readState() {
       }
     }
   } catch {
-    // Corrupt or unavailable storage falls back to an in-memory seed.
+    // If storage is unavailable or invalid, use a fresh in-memory seed.
   }
   memoryState = buildSeed()
   writeState()
@@ -459,7 +458,7 @@ function writeState() {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(memoryState))
   } catch {
-    // The in-memory copy still works when storage is unavailable.
+    // The in-memory copy still works when browser storage is unavailable.
   }
 }
 
@@ -468,7 +467,7 @@ export function resetDemoAdminData() {
   writeState()
 }
 
-/* -------------------------------------------------------------- derive helpers */
+/* Derived-data helpers */
 
 function categoryOf(state, product) {
   return state.categories.find((category) => category.id === Number(product.categoryId))
@@ -606,7 +605,7 @@ function findProduct(state, id) {
   return product
 }
 
-/* ------------------------------------------------------------------ products */
+/* Products */
 
 function uniqueSlug(state, raw, excludeId) {
   const base = slugify(raw) || 'product'
@@ -694,7 +693,7 @@ function buildVariants(state, product, payloadVariants, existingVariants = []) {
   })
 }
 
-/* -------------------------------------------------------------------- orders */
+/* Orders */
 
 function permissionsForStatus(status) {
   return (ORDER_TRANSITIONS[status] || []).filter((target) => !PAYMENT_CONTROLLED_STATUSES.has(target))
@@ -704,7 +703,7 @@ export function demoOrderTransitions(status) {
   return permissionsForStatus(status)
 }
 
-/* ------------------------------------------------------------------ exports */
+/* Exports */
 
 export async function fetchDashboard() {
   await wait(60)
@@ -914,7 +913,7 @@ export async function updateProduct(id, payload) {
   product.specs = payload.specs || {}
   const nextVariants = buildVariants(state, product, payload.variants, previousVariants)
   const keptIds = new Set(nextVariants.map((variant) => variant.id))
-  // Variants omitted from the edit are retired, matching the server behaviour.
+  // Variants removed during editing are retired, just as they are on the server.
   previousVariants.forEach((variant) => {
     if (!keptIds.has(variant.id)) {
       variant.active = false
@@ -938,7 +937,7 @@ export async function deleteProduct(id) {
   return null
 }
 
-/* ----------------------------------------------------------------- inventory */
+/* Inventory */
 
 export async function fetchInventory({ lowStockOnly = false, page = 0, size = 10 } = {}) {
   await wait(70)
@@ -971,7 +970,7 @@ export async function setInventoryStock(variantId, quantity) {
   return inventoryRows(state).find((entry) => entry.variantId === variantId)
 }
 
-/* ----------------------------------------------------------------- customers */
+/* Customers */
 
 export async function fetchCustomers({ search = '', role = '', status = '', page = 0, size = 10 } = {}) {
   await wait(70)
@@ -1010,7 +1009,7 @@ export async function updateCustomerStatus(id, status) {
   return toCustomer(state, customer)
 }
 
-/* ------------------------------------------------------------------- reviews */
+/* Reviews */
 
 export async function fetchReviews({ status = '', page = 0, size = 10 } = {}) {
   await wait(70)
@@ -1034,7 +1033,7 @@ export async function moderateReview(id, status) {
   return clone(review)
 }
 
-/* ------------------------------------------------------------------- coupons */
+/* Coupons */
 
 function validateCoupon(state, payload, excludeId) {
   const code = normalizeText(payload.code).toUpperCase()
@@ -1118,7 +1117,7 @@ export async function deleteCoupon(id) {
   return null
 }
 
-/* ------------------------------------------------------ categories & brands */
+/* Categories and brands */
 
 function toCategory(state, category) {
   return {

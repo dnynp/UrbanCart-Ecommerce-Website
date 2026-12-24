@@ -31,7 +31,7 @@ export const useOrderStore = create(
         try {
           const { data } = await fetchOrders()
           const summaries = (Array.isArray(data) ? data : []).map(mapOrderSummary)
-          // Keep any full order records already in memory (e.g. just placed).
+          // Keep complete orders already in memory, such as one just placed.
           const fullById = new Map(get().orders.filter((order) => !order.summary).map((order) => [order.id, order]))
           set({
             orders: summaries.map((summary) => fullById.get(summary.id) || summary),

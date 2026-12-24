@@ -1,6 +1,6 @@
 /**
- * Solid-surface form and table primitives for the admin panel. Deliberately
- * plain: opaque `bg-bg` inputs on `bg-surface` cards, no backdrop blur.
+ * Shared form and table styles for the admin area. Inputs use solid
+ * `bg-bg` surfaces on `bg-surface` cards, without backdrop blur.
  */
 export const adminInput =
   'w-full rounded-lg border border-line/15 bg-bg px-3 py-2 text-sm text-ink placeholder:text-muted/60 transition focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/25 disabled:cursor-not-allowed disabled:opacity-60'

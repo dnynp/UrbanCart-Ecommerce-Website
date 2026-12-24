@@ -77,8 +77,8 @@ export default function ShopPage() {
   const firstLoad = useRef(true)
   const topRef = useRef(null)
 
-  // Adjust the input during render when navigation changes the URL search
-  // (e.g. header search) so we never need a syncing effect.
+  // Update the input during render when navigation changes the URL search,
+  // avoiding a separate syncing effect.
   if (syncedSearch !== filters.search) {
     setSyncedSearch(filters.search)
     setSearchInput(filters.search)
@@ -101,7 +101,7 @@ export default function ShopPage() {
       (previous) => {
         const next = new URLSearchParams(previous)
         Object.entries(updates).forEach(([key, value]) => {
-          // Filter state keys map to short, shareable URL parameter names.
+          // Use short URL parameter names so filtered links are easy to share.
           const paramKey = PARAM_KEYS[key] || key
           const isEmpty =
             value === '' ||
@@ -122,7 +122,7 @@ export default function ShopPage() {
     )
   }
 
-  // Keep the URL in sync with the debounced search box.
+  // Reflect the debounced search term in the URL.
   useEffect(() => {
     const next = debouncedSearch.trim()
     if (next !== filters.search) updateParams({ search: next })
@@ -139,8 +139,8 @@ export default function ShopPage() {
     filters.sort,
   ])
 
-  // Short, deliberate loading state whenever the result set changes. The
-  // skeleton is derived from whether the latest signature has settled yet.
+  // Show a brief loading state when results change. The latest signature tells
+  // us when the skeleton can disappear.
   useEffect(() => {
     const delay = firstLoad.current ? 320 : 200
     firstLoad.current = false

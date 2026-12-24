@@ -4,11 +4,11 @@ import { motionTokens } from '@/utils/motion'
 import { cn } from '@/utils/cn'
 
 /**
- * Blur-in headline inspired by React Bits' BlurText, built on the project's
- * existing Motion dependency. Words rise and sharpen in sequence while the
- * heading keeps a clean accessible name for assistive tech.
+ * A blur-in headline built with the project's existing Motion dependency.
+ * Words rise and sharpen in sequence while assistive technology still gets a
+ * clear heading.
  *
- * `lines` accepts strings or { text, className } objects for per-line accents.
+ * `lines` accepts strings or { text, className } objects for per-line styling.
  */
 export default function AnimatedHeading({
   as: Tag = 'h2',

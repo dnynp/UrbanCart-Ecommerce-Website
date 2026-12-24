@@ -148,8 +148,8 @@ function SidebarContent({ onNavigate }) {
 
 export default function AdminLayout() {
   const location = useLocation()
-  // The drawer remembers which route it was opened for, so navigating to a
-  // new page closes it automatically without a state-syncing effect.
+  // The drawer records the route it opened on, so it closes naturally after
+  // navigation without needing another state-syncing effect.
   const [mobileOpenPath, setMobileOpenPath] = useState(null)
   const mobileOpen = mobileOpenPath === location.pathname
   const openMobile = useCallback(() => setMobileOpenPath(location.pathname), [location.pathname])

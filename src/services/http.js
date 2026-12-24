@@ -6,7 +6,7 @@ import {
   setSessionTokens,
 } from './session'
 
-/** Base URL for the Spring Boot API. Defaults to the same-origin `/api/v1` proxy. */
+/** Spring Boot API base URL, defaulting to the same-origin `/api/v1` proxy. */
 export const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || '/api/v1').replace(/\/+$/, '')
 
 export class ApiError extends Error {
@@ -86,11 +86,11 @@ async function refreshSession() {
 }
 
 /**
- * Call the API and unwrap the standard `ApiResponse` envelope.
+ * Calls the API and unwraps its standard `ApiResponse` envelope.
  *
- * Access tokens are sent as Bearer headers only. On a 401 with a stored
- * refresh token, the request is retried once after a single-flight token
- * rotation. If rotation fails the session is cleared and listeners are told.
+ * Access tokens are sent only as Bearer headers. After a 401, a request with a
+ * saved refresh token retries once after a shared token refresh. If that fails,
+ * the session is cleared and listeners are notified.
  */
 export async function apiRequest(path, { method = 'GET', body, auth = true, headers = {}, retry = true } = {}) {
   const { response, payload } = await requestRaw(path, { method, body, auth, headers })
@@ -114,7 +114,7 @@ export async function apiRequest(path, { method = 'GET', body, auth = true, head
   return payload?.data
 }
 
-/** Same as apiRequest, but also returns pagination metadata from the envelope. */
+/** Like apiRequest, but also includes pagination metadata from the response. */
 export async function apiRequestWithMeta(path, options = {}) {
   const { response, payload } = await requestRaw(path, { auth: options.auth !== false, ...options })
   if (response.status === 401 && options.auth !== false && !options.retry && getRefreshToken()) {

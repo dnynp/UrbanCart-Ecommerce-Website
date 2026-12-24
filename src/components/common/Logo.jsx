@@ -2,9 +2,8 @@ import { Link } from 'react-router-dom'
 import { cn } from '@/utils/cn'
 
 /**
- * UrbanCart brand mark - a compact geometric line-art shopping cart with
- * rounded joints, drawn in Liquid Emerald. It stays legible at favicon size
- * because it uses only three strokes and two wheel dots.
+ * UrbanCart's compact line-art shopping-cart mark. Its three strokes and two
+ * wheel dots keep it clear even at favicon size.
  */
 export function LogoMark({ className }) {
   return (

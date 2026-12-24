@@ -477,7 +477,7 @@ export default function ProductPage() {
     if (productId) addRecent(productId)
   }, [productId, addRecent])
 
-  // Public reviews are paginated separately from the product payload.
+  // Public reviews load in pages, separately from the product payload.
   useEffect(() => {
     let cancelled = false
     if (product?.id && !DEMO_MODE) {
@@ -494,8 +494,8 @@ export default function ProductPage() {
     }
   }, [product?.id])
 
-  // The catalogue list returns summaries; fetch the full detail (variants,
-  // specs, features) for the product page in API mode.
+  // Catalogue listings contain summaries, so API mode fetches the full product
+  // detail, including variants, specifications, and features.
   useEffect(() => {
     let cancelled = false
     if (!DEMO_MODE && product?.slug) {

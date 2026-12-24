@@ -1,6 +1,6 @@
 import { Loader2 } from 'lucide-react'
 
-/** Lightweight fallback shown while a lazily loaded route chunk arrives. */
+/** A small fallback shown while a lazily loaded route arrives. */
 export default function PageLoader() {
   return (
     <div

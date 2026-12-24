@@ -14,7 +14,7 @@ export default class ErrorBoundary extends Component {
   }
 
   componentDidCatch(error, info) {
-    // Surfaced in the console for local debugging; no data leaves the browser.
+    // Keep this in the local console for debugging; nothing leaves the browser.
     console.error('UrbanCart UI error:', error, info)
   }
 

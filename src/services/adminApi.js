@@ -1,9 +1,8 @@
 /**
- * API-mode admin client. Every function talks to the Spring Boot admin
- * endpoints under `/api/v1/admin/**` (ADMIN role required) and returns the
- * camelCase view models the admin pages render. The same function names and
- * shapes are implemented locally by `adminDemo.js` so the UI never branches on
- * the data source.
+ * API client for the admin area. Each function calls a Spring Boot endpoint
+ * under `/api/v1/admin/**` and returns the camelCase models the UI expects.
+ * `adminDemo.js` provides the same API in demo mode, so screens do not need
+ * to care where their data comes from.
  */
 import { apiRequest, apiRequestWithMeta } from './http'
 import { mapProductSummary } from './mappers'
@@ -25,7 +24,7 @@ function withQuery(path, params = {}) {
   return query ? `${path}?${query}` : path
 }
 
-/* -------------------------------------------------------------------- orders */
+/* Orders */
 
 function mapOrderSummary(dto) {
   return {
@@ -62,7 +61,7 @@ function mapOrderDetail(dto) {
   }
 }
 
-/* ------------------------------------------------------------------ products */
+/* Products */
 
 function mapProductDetail(dto) {
   const price = toNumber(dto.price)
@@ -134,7 +133,7 @@ function productRequest(payload) {
   }
 }
 
-/* ----------------------------------------------------------------- inventory */
+/* Inventory */
 
 function mapInventoryItem(dto) {
   return {
@@ -149,7 +148,7 @@ function mapInventoryItem(dto) {
   }
 }
 
-/* ----------------------------------------------------------------- customers */
+/* Customers */
 
 function mapCustomer(dto) {
   return {
@@ -161,7 +160,7 @@ function mapCustomer(dto) {
   }
 }
 
-/* ------------------------------------------------------------------- reviews */
+/* Reviews */
 
 function mapReview(dto) {
   return {
@@ -171,7 +170,7 @@ function mapReview(dto) {
   }
 }
 
-/* ------------------------------------------------------------------- coupons */
+/* Coupons */
 
 function mapCoupon(dto) {
   return {
@@ -201,7 +200,7 @@ function couponRequest(payload) {
   }
 }
 
-/* ------------------------------------------------------------------ catalogue */
+/* Catalogue */
 
 function mapCategory(dto) {
   return { ...dto, id: toNumber(dto.id), productCount: toNumber(dto.productCount) }
@@ -211,7 +210,7 @@ function mapBrand(dto) {
   return { ...dto, id: toNumber(dto.id), productCount: toNumber(dto.productCount) }
 }
 
-/* ---------------------------------------------------------------- dashboard */
+/* Dashboard */
 
 export async function fetchDashboard() {
   const dto = await apiRequest('/admin/dashboard')
@@ -236,7 +235,7 @@ export async function fetchDashboard() {
   }
 }
 
-/* -------------------------------------------------------------------- orders */
+/* Orders */
 
 export async function fetchOrders({ status = '', search = '', page = 0, size = 10 } = {}) {
   const { data, meta } = await apiRequestWithMeta(
@@ -257,7 +256,7 @@ export async function updateOrderStatus(id, { status, carrier, trackingNumber, n
   return mapOrderDetail(dto)
 }
 
-/* ------------------------------------------------------------------ products */
+/* Products */
 
 export async function fetchProducts({
   search = '',
@@ -297,7 +296,7 @@ export async function deleteProduct(id) {
   return null
 }
 
-/* ----------------------------------------------------------------- inventory */
+/* Inventory */
 
 export async function fetchInventory({ lowStockOnly = false, page = 0, size = 10 } = {}) {
   const { data, meta } = await apiRequestWithMeta(
@@ -315,7 +314,7 @@ export async function setInventoryStock(variantId, quantity) {
   )
 }
 
-/* ----------------------------------------------------------------- customers */
+/* Customers */
 
 export async function fetchCustomers({ search = '', role = '', status = '', page = 0, size = 10 } = {}) {
   const { data, meta } = await apiRequestWithMeta(
@@ -333,7 +332,7 @@ export async function updateCustomerStatus(id, status) {
   )
 }
 
-/* ------------------------------------------------------------------- reviews */
+/* Reviews */
 
 export async function fetchReviews({ status = '', page = 0, size = 10 } = {}) {
   const { data, meta } = await apiRequestWithMeta(
@@ -351,7 +350,7 @@ export async function moderateReview(id, status) {
   )
 }
 
-/* ------------------------------------------------------------------- coupons */
+/* Coupons */
 
 export async function fetchCoupons() {
   return (await apiRequest('/admin/coupons')).map(mapCoupon)
@@ -377,7 +376,7 @@ export async function deleteCoupon(id) {
   return null
 }
 
-/* ------------------------------------------------------ categories & brands */
+/* Categories and brands */
 
 export async function fetchCategories() {
   const data = await apiRequest('/categories', { auth: false })

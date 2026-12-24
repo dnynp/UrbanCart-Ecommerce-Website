@@ -1,7 +1,7 @@
 import { useCallback, useSyncExternalStore } from 'react'
 
 /**
- * Subscribes to a CSS media query without layout effects or cascading state.
+ * Subscribes to a CSS media query without layout effects or chained state updates.
  */
 export function useMediaQuery(query) {
   const subscribe = useCallback(

@@ -16,8 +16,8 @@ function setMeta(selector, attribute, value) {
 }
 
 /**
- * Page-level SEO for a client-rendered SPA: title, description, Open Graph
- * and Twitter tags. Usage: useDocumentMeta({ title, description, image }).
+ * Keeps page-level SEO tags up to date in this client-rendered app: title,
+ * description, Open Graph, and Twitter metadata.
  */
 export function useDocumentMeta({
   title,

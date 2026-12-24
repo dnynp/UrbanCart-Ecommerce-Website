@@ -1,8 +1,8 @@
 import { formatPrice } from './format'
 
 /**
- * Demo coupon catalogue. Discounts are applied to the merchandise subtotal
- * before shipping and estimated tax.
+ * Coupon data used in demo mode. Discounts apply to the item subtotal before
+ * shipping and estimated tax.
  */
 export const COUPONS = {
   WELCOME10: {
@@ -31,7 +31,7 @@ export const COUPONS = {
 export const COUPON_LIST = Object.values(COUPONS)
 
 /**
- * Validate a coupon code against a subtotal.
+ * Checks whether a coupon can be used for the current subtotal.
  * @returns {{ valid: boolean, coupon: object | null, message: string }}
  */
 export function validateCoupon(rawCode, subtotal) {

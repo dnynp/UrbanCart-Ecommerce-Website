@@ -70,7 +70,7 @@ export const useCartStore = create(
         if (!DEMO_MODE) {
           const requested = Math.max(1, Number(quantity) || 1)
           const key = getLineKey({ productId: product.id, color: selectedColor, size: selectedSize })
-          // Optimistically update the badge, then reconcile with the server.
+          // Update the badge immediately, then confirm the value with the server.
           set((state) => {
             const existing = state.items.find((item) => item.key === key)
             return {
@@ -102,7 +102,7 @@ export const useCartStore = create(
 
           ;(async () => {
             let variantId = variantIdOf(product, { color: selectedColor, size: selectedSize })
-            // List/summary products carry no variants; resolve the default one.
+            // Product summaries do not include variants, so use the default one.
             if (!variantId && product.slug) {
               const detail = await fetchProduct(product.slug)
               variantId = variantIdOf(detail, { color: selectedColor, size: selectedSize })
@@ -234,7 +234,7 @@ export const useCartStore = create(
           if (!code) {
             return { valid: false, coupon: null, message: 'Enter a coupon code.' }
           }
-          // Server validates against authoritative prices; always let it decide.
+          // The server owns price validation, so its result always wins.
           applyCartCoupon(code)
             .then((dto) => {
               const cart = get().applyCart(dto)
@@ -269,7 +269,7 @@ export const useCartStore = create(
         })
       },
 
-      // --- API-mode helpers -------------------------------------------------
+      // API-mode helpers
       setError(error) {
         if (error?.status === 401) {
           toast.info('Sign in to sync your bag', 'Your items stay in this browser until you sign in.')
@@ -300,7 +300,7 @@ export const useCartStore = create(
           get().applyCart(dto)
           return get().items
         } catch (error) {
-          // A 401 is handled by the session layer; an empty bag is a safe fallback.
+          // The session layer handles 401s; an empty bag is the safe fallback here.
           if (error?.status !== 401) get().setError(error)
           return get().items
         }

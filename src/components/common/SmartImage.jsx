@@ -3,9 +3,9 @@ import { ImageOff } from 'lucide-react'
 import { cn } from '@/utils/cn'
 
 /**
- * Responsive, lazy-loaded image with a shimmer placeholder and graceful
- * fallback if the asset fails to load. State is tracked per-URL so swapping
- * the `src` automatically returns to the loading state without an effect.
+ * A responsive, lazy-loaded image with a shimmer placeholder and a graceful
+ * fallback. Tracking state by URL means a new `src` naturally returns to the
+ * loading state without an extra effect.
  */
 export default function SmartImage({
   src,

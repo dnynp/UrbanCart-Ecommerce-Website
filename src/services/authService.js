@@ -13,9 +13,9 @@ import {
 } from './authApi'
 
 /**
- * Demo auth is browser-only: passwords are validated by the form schema and
- * then discarded, never persisted. API auth talks to Spring Boot and returns
- * the access/refresh token pair plus the server user.
+ * Demo authentication stays in the browser. Passwords are validated by the
+ * form and then discarded. API authentication uses Spring Boot and returns
+ * access and refresh tokens along with the server user.
  */
 export async function demoSignIn({ email }) {
   await wait(700)
@@ -102,7 +102,7 @@ export async function signOutAccount() {
   try {
     await logoutAccount(refreshToken)
   } catch {
-    // Local tokens are cleared regardless; the server token is already unusable
-    // once it expires or is rotated.
+    // Clear local tokens either way; the server token is unusable after it
+    // expires or rotates.
   }
 }

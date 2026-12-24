@@ -6,8 +6,8 @@ export function roundMoney(value) {
 }
 
 /**
- * Pure cart pricing function shared by the bag, drawer and checkout.
- * All figures are demo estimates; no tax is remitted and no payment is taken.
+ * Calculates cart totals for the bag, drawer, and checkout. These are demo
+ * estimates only: no tax is collected and no payment is processed.
  */
 export function calculateCartTotals({
   items = [],

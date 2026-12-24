@@ -1,10 +1,10 @@
 /**
- * Pure form-model helpers shared by the admin product and coupon screens.
- * Kept free of React so they can be unit-tested directly.
+ * Form-model helpers shared by the admin product and coupon screens. They do
+ * not depend on React, which keeps them straightforward to test.
  */
 import { COUPON_TYPES, fromDateTimeLocal } from './admin'
 
-/* ----------------------------------------------------------------- products */
+/* Product form helpers */
 
 function linesOf(text) {
   return String(text || '')
@@ -25,7 +25,7 @@ export function parseSpecs(text) {
   return specs
 }
 
-/** Shape a product detail DTO into the controlled form model. */
+/** Turns a product detail response into the controlled form model. */
 export function toProductFormState(detail, categories = [], brands = []) {
   const categoryMatch =
     categories.find((category) => category.id === Number(detail.categoryId)) ||
@@ -67,7 +67,7 @@ export function toProductFormState(detail, categories = [], brands = []) {
   }
 }
 
-/** Client-side validation mirroring the backend ProductRequest constraints. */
+/** Applies the same product rules that the backend expects. */
 export function validateProductForm(form) {
   if (!form.name.trim()) return 'Product name is required.'
   if (form.name.trim().length > 180) return 'Product name must be 180 characters or fewer.'
@@ -136,7 +136,7 @@ export function buildProductPayload(form) {
   }
 }
 
-/* ------------------------------------------------------------------ coupons */
+/* Coupon form helpers */
 
 export function validateCouponForm(form) {
   const code = form.code.trim()

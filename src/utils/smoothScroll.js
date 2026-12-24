@@ -1,6 +1,6 @@
 /**
- * Bridge between the mounted Lenis instance and non-React helpers such as the
- * body-scroll lock. Keeps the smooth-scroll dependency optional at runtime.
+ * Lets non-React helpers, such as body-scroll locking, access the mounted
+ * Lenis instance. Smooth scrolling remains optional at runtime.
  */
 let activeLenis = null
 
@@ -17,8 +17,8 @@ export function startSmoothScroll() {
 }
 
 /**
- * The admin console uses native document scrolling inside its own shell, so
- * Lenis is bypassed for `/admin` routes instead of fighting sticky panels.
+ * The admin area relies on normal document scrolling for its sticky panels, so
+ * Lenis is skipped on `/admin` routes.
  */
 export function shouldBypassSmoothScroll(pathname = '') {
   return pathname === '/admin' || pathname.startsWith('/admin/')

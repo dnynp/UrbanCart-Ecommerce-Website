@@ -1,7 +1,7 @@
 /**
- * Single entry point for the admin panel. In API mode requests go to the
- * Spring Boot `/api/v1/admin/**` endpoints; in demo mode they hit the local
- * browser dataset in `adminDemo.js`. Pages only import from this module.
+ * The admin area's single entry point. API mode uses Spring Boot's
+ * `/api/v1/admin/**` endpoints; demo mode uses the local data in
+ * `adminDemo.js`. Pages only need to import this module.
  */
 import { DEMO_MODE } from './runtime'
 import * as demoBackend from './adminDemo'
