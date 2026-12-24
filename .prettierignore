@@ -1,0 +1,12 @@
+dist
+node_modules
+coverage
+playwright-report
+test-results
+ECC
+.opencode
+package-lock.json
+public
+tools
+opencode.json
+ECC-CONNECTION.md
